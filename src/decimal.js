@@ -76,13 +76,18 @@ export function roundDecimal(dec, decimals) {
   return { negative, int, frac };
 }
 
-/** Divides by 10^power exactly by moving the decimal point. */
+/**
+ * Divides by 10^power exactly by moving the decimal point. A negative power
+ * multiplies.
+ */
 export function shiftDecimal(dec, power) {
   let digits = dec.int + dec.frac;
   let point = dec.int.length - power;
   if (point < 0) {
     digits = '0'.repeat(-point) + digits;
     point = 0;
+  } else if (point > digits.length) {
+    digits += '0'.repeat(point - digits.length);
   }
   const int = digits.slice(0, point).replace(/^0+(?=\d)/, '') || '0';
   const frac = digits.slice(point).replace(/0+$/, '');
