@@ -76,6 +76,24 @@ export function roundDecimal(dec, decimals) {
   return { negative, int, frac };
 }
 
+/** Divides by 10^power exactly by moving the decimal point. */
+export function shiftDecimal(dec, power) {
+  let digits = dec.int + dec.frac;
+  let point = dec.int.length - power;
+  if (point < 0) {
+    digits = '0'.repeat(-point) + digits;
+    point = 0;
+  }
+  const int = digits.slice(0, point).replace(/^0+(?=\d)/, '') || '0';
+  const frac = digits.slice(point).replace(/0+$/, '');
+  return { negative: dec.negative, int, frac };
+}
+
+/** Number of digits before the decimal point, ignoring leading zeros. */
+export function integerLength(dec) {
+  return dec.int === '0' ? 0 : dec.int.length;
+}
+
 /** Writes a decimal back as a plain string such as '-1234.5'. */
 export function decimalToString(dec) {
   return (dec.negative ? '-' : '') + dec.int + (dec.frac ? '.' + dec.frac : '');
