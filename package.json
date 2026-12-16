@@ -1,0 +1,59 @@
+{
+  "name": "@asimcreative/urdu-number-format",
+  "version": "1.0.0",
+  "description": "Format numbers the Pakistani way: lakh and crore grouping (1,00,00,000), Urdu digits (۰۱۲۳), number to words in English and Urdu, PKR currency, compact lakh/crore amounts and parsing back to numbers. No dependencies.",
+  "type": "module",
+  "main": "dist/urdu-number-format.umd.js",
+  "module": "dist/urdu-number-format.mjs",
+  "unpkg": "dist/urdu-number-format.umd.js",
+  "jsdelivr": "dist/urdu-number-format.umd.js",
+  "types": "types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/urdu-number-format.mjs",
+      "require": "./dist/urdu-number-format.umd.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "urdu",
+    "urdu numbers",
+    "urdu digits",
+    "lakh",
+    "crore",
+    "number to words",
+    "pkr",
+    "pakistani rupee",
+    "currency format",
+    "pakistan"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/urdu-number-format/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asimcreative/urdu-number-format.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/urdu-number-format/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
