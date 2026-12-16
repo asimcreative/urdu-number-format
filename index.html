@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urdu Number Format: lakh/crore grouping, Urdu digits, number to words, PKR</title>
+  <meta name="description" content="Format numbers the Pakistani way: lakh and crore grouping (1,00,00,000), Urdu digits (۰۱۲۳), number to words in English and Urdu, PKR rupee amounts and cheque words, and parse them back. Free online converter and JavaScript library.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b1412" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://asimcreative.github.io/urdu-number-format/">
+  <link rel="icon" href="demo/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="urdu-number-format">
+  <meta property="og:title" content="Urdu Number Format: lakh/crore, Urdu digits, number to words, PKR">
+  <meta property="og:description" content="Convert any amount to lakh and crore grouping, Urdu digits, English and Urdu words, rupee amounts and cheque text. Free tool and zero-dependency JavaScript library.">
+  <meta property="og:url" content="https://asimcreative.github.io/urdu-number-format/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ur_PK">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Urdu Number Format: lakh/crore, Urdu digits, number to words, PKR">
+  <meta name="twitter:description" content="Convert any amount to lakh and crore grouping, Urdu digits, English and Urdu words and rupee amounts.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Urdu Number Format",
+    "url": "https://asimcreative.github.io/urdu-number-format/",
+    "description": "Pakistani number formatting: lakh and crore grouping, Urdu digits, number to words in English and Urdu, and PKR amounts.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "inLanguage": ["en", "ur"],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PKR" },
+    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+  }
+  </script>
+
+  <script>
+    // Apply the saved theme before the first paint.
+    try {
+      var saved = localStorage.getItem('unf-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="demo/demo.css">
+  <script type="module" src="demo/demo.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#convert">Skip to the converter</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="urdu-number-format home">
+        <img src="demo/favicon.svg" alt="" width="32" height="32">
+        <span>urdu-number-format</span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="#words-to-number">Words to number</a>
+        <a href="#code">Use in code</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/asimcreative/urdu-number-format">GitHub</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1>Urdu Number Format</h1>
+      <p class="lead">Write any amount the Pakistani way: lakh and crore grouping (1,00,00,000), Urdu digits, number to words in English and Urdu, rupee amounts and cheque text. Type a number below, or use the same functions in your own JavaScript.</p>
+      <p class="hero-ur" lang="ur" dir="rtl">۱٬۲۵٬۰۰۰ روپے: ایک لاکھ پچیس ہزار روپے</p>
+    </section>
+
+    <section id="convert" class="wrap tool" aria-labelledby="convert-title">
+      <div>
+        <h2 id="convert-title">Number converter</h2>
+        <p>Accepts plain numbers, grouped numbers, Urdu digits, rupee amounts and units: <code>125000</code>, <code>1,25,000</code>, <span lang="ur" class="ur-inline">۱۲۵۰۰۰</span>, <code>Rs 1.5 crore</code>, <code>25 lac</code>.</p>
+      </div>
+
+      <form class="card input-card" id="form" novalidate>
+        <div class="field">
+          <label for="amount">Number or amount</label>
+          <input class="big-input" id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="12500000" aria-describedby="amount-error">
+          <p class="error" id="amount-error" aria-live="polite"></p>
+        </div>
+
+        <div class="chips" role="group" aria-label="Examples">
+          <span>Try:</span>
+          <button type="button" class="chip" data-value="125000">125000</button>
+          <button type="button" class="chip" data-value="Rs 1.5 crore">Rs 1.5 crore</button>
+          <button type="button" class="chip" data-value="۱۹۴۷" lang="ur">۱۹۴۷</button>
+          <button type="button" class="chip" data-value="99999.99">99999.99</button>
+          <button type="button" class="chip" data-value="4500000000">4500000000</button>
+          <button type="button" class="chip" data-value="-2,50,000">-2,50,000</button>
+        </div>
+
+        <div class="options">
+          <div class="field">
+            <label for="decimals">Decimals</label>
+            <select id="decimals" name="decimals">
+              <option value="">Auto (up to 3)</option>
+              <option value="0">0</option>
+              <option value="2">2</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="display">Rupee style</label>
+            <select id="display" name="display">
+              <option value="symbol">Rs 1,250</option>
+              <option value="code">PKR 1,250</option>
+              <option value="name">1,250 rupees</option>
+              <option value="parentheses">Accounting (Rs 1,250)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="case">Word case</label>
+            <select id="case" name="case">
+              <option value="lower">lower case</option>
+              <option value="sentence">Sentence case</option>
+              <option value="title">Title Case</option>
+              <option value="upper">UPPER CASE</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="compactStyle">Compact style</label>
+            <select id="compactStyle" name="compactStyle">
+              <option value="long">1.25 crore</option>
+              <option value="short">1.25 Cr</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <ul class="results" id="results" aria-label="Results">
+        <li class="card result"><div class="result-head"><h3>Lakh and crore</h3><button type="button" class="copy" data-copy="pk">Copy</button></div><output id="out-pk"></output><code class="call">formatNumber(n)</code></li>
+        <li class="card result"><div class="result-head"><h3>Urdu digits</h3><button type="button" class="copy" data-copy="ur">Copy</button></div><output id="out-ur" lang="ur" dir="rtl"></output><code class="call">formatNumber(n, { digits: 'urdu' })</code></li>
+        <li class="card result"><div class="result-head"><h3>International</h3><button type="button" class="copy" data-copy="intl">Copy</button></div><output id="out-intl"></output><code class="call">formatNumber(n, { grouping: 'international' })</code></li>
+        <li class="card result"><div class="result-head"><h3>Compact</h3><button type="button" class="copy" data-copy="compact">Copy</button></div><output id="out-compact"></output><code class="call">formatCompact(n)</code></li>
+        <li class="card result"><div class="result-head"><h3>Rupees</h3><button type="button" class="copy" data-copy="pkr">Copy</button></div><output id="out-pkr"></output><code class="call">formatPKR(n)</code></li>
+        <li class="card result"><div class="result-head"><h3>Rupees in Urdu</h3><button type="button" class="copy" data-copy="pkr-ur">Copy</button></div><output id="out-pkr-ur" lang="ur" dir="rtl"></output><code class="call">formatPKR(n, { lang: 'ur' })</code></li>
+        <li class="card result wide"><div class="result-head"><h3>In English words</h3><button type="button" class="copy" data-copy="words">Copy</button></div><output id="out-words"></output><code class="call">toWords(n)</code></li>
+        <li class="card result wide"><div class="result-head"><h3>In Urdu words</h3><button type="button" class="copy" data-copy="words-ur">Copy</button></div><output id="out-words-ur" lang="ur" dir="rtl"></output><code class="call">toWords(n, { lang: 'ur' })</code></li>
+        <li class="card result wide"><div class="result-head"><h3>Cheque amount</h3><button type="button" class="copy" data-copy="cheque">Copy</button></div><output id="out-cheque"></output><code class="call">amountToWords(n, { cheque: true })</code></li>
+        <li class="card result wide"><div class="result-head"><h3>Cheque amount in Urdu</h3><button type="button" class="copy" data-copy="cheque-ur">Copy</button></div><output id="out-cheque-ur" lang="ur" dir="rtl"></output><code class="call">amountToWords(n, { lang: 'ur', only: true })</code></li>
+      </ul>
+    </section>
+
+    <section id="words-to-number" class="wrap tool" aria-labelledby="reverse-title">
+      <div>
+        <h2 id="reverse-title">Words to number</h2>
+        <p>Type an amount in English or Urdu words and get the number back.</p>
+      </div>
+      <div class="card reverse">
+        <div class="reverse-row">
+          <div class="field">
+            <label for="words-input">Words</label>
+            <textarea class="text-input" id="words-input" spellcheck="false" dir="auto" aria-describedby="words-hint">ایک لاکھ پچیس ہزار روپے</textarea>
+            <small class="hint" id="words-hint">For example: <em>one crore twenty lakh</em>, <span lang="ur" class="ur-inline">تین ہزار پانچ سو</span>, <em>Rupees five hundred and fifty paisa only</em></small>
+          </div>
+          <div class="field">
+            <span class="label" id="number-label"><strong>Number</strong></span>
+            <output id="words-out" aria-labelledby="number-label" aria-live="polite"></output>
+            <button type="button" class="copy" data-copy="reverse">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="code" class="wrap prose" aria-labelledby="code-title">
+      <h2 id="code-title">Use it in code</h2>
+      <p>Everything on this page comes from a small JavaScript library with no dependencies. It works in browsers and Node.js, ships ESM and UMD builds and TypeScript types, and keeps every digit exact (strings and BigInt are welcome).</p>
+      <pre><code>npm install @asimcreative/urdu-number-format</code></pre>
+      <pre><code>import {
+  formatNumber, formatPKR, formatCompact, toWords, amountToWords, parseNumber,
+} from '@asimcreative/urdu-number-format';
+
+formatNumber(12500000);                    // '1,25,00,000'
+formatNumber(12500000, { digits: 'urdu' }); // '۱٬۲۵٬۰۰٬۰۰۰'
+formatPKR(1250.5);                         // 'Rs 1,250.50'
+formatCompact(12500000, { lang: 'ur' });   // '۱٫۲۵ کروڑ'
+toWords(125000, { lang: 'ur' });           // 'ایک لاکھ پچیس ہزار'
+amountToWords(5000, { cheque: true });     // 'Rupees Five Thousand Only'
+parseNumber('Rs 1.5 crore');               // 15000000</code></pre>
+      <p>Script tag: load <code>dist/urdu-number-format.umd.js</code> and use the global <code>urduNumberFormat</code>. See the <a href="https://github.com/asimcreative/urdu-number-format#readme">README</a> for every option.</p>
+
+      <h2>Pakistani number names</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Name</th><th scope="col">Urdu</th><th scope="col">Value</th><th scope="col">International</th></tr></thead>
+          <tbody>
+            <tr><td>hazar (thousand)</td><td lang="ur" dir="rtl">ہزار</td><td>1,000</td><td>1 thousand</td></tr>
+            <tr><td>lakh</td><td lang="ur" dir="rtl">لاکھ</td><td>1,00,000</td><td>100 thousand</td></tr>
+            <tr><td>crore</td><td lang="ur" dir="rtl">کروڑ</td><td>1,00,00,000</td><td>10 million</td></tr>
+            <tr><td>arab</td><td lang="ur" dir="rtl">ارب</td><td>1,00,00,00,000</td><td>1 billion</td></tr>
+            <tr><td>kharab</td><td lang="ur" dir="rtl">کھرب</td><td>1,00,00,00,00,000</td><td>100 billion</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap prose" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details>
+        <summary>Why not just use Intl.NumberFormat?</summary>
+        <p><code>Intl.NumberFormat('en-IN')</code> gives lakh grouping, but it cannot spell numbers out in English or Urdu, has no lakh or crore compact notation, cannot parse anything back, and its Urdu output depends on the browser. This library gives the same result everywhere.</p>
+      </details>
+      <details>
+        <summary>Which Urdu digits are used?</summary>
+        <p>Urdu uses the Eastern Arabic digits <span lang="ur" class="ur-inline">۰۱۲۳۴۵۶۷۸۹</span> (U+06F0 to U+06F9), with <span lang="ur" class="ur-inline">٬</span> as the group separator and <span lang="ur" class="ur-inline">٫</span> as the decimal point. Arabic-Indic digits (٠١٢٣) are also accepted when parsing.</p>
+      </details>
+      <details>
+        <summary>Are big amounts exact?</summary>
+        <p>Yes. Rounding and grouping work on digit strings, so <code>1.005</code> rounds to <code>1.01</code> and a 25 digit amount passed as a string or BigInt keeps every digit.</p>
+      </details>
+      <details>
+        <summary>Is anything sent to a server?</summary>
+        <p>No. The converter runs in your browser. The page has no trackers, cookies or analytics; only your theme choice is saved in local storage.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Built by <a href="https://www.asimsaleem.dev">Asim Saleem</a> &middot; <a href="https://github.com/asimcreative/urdu-number-format">Source on GitHub</a> &middot; MIT License</p>
+      <p><a href="https://www.npmjs.com/package/@asimcreative/urdu-number-format">npm</a> &middot; <a href="https://github.com/asimcreative/urdu-number-format/blob/main/CHANGELOG.md">Changelog</a></p>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></p>
+</body>
+</html>
