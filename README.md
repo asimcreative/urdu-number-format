@@ -2,11 +2,11 @@
 
 Format numbers the Pakistani way in JavaScript: lakh and crore digit grouping (1,00,00,000), Urdu digits (۰۱۲۳۴۵۶۷۸۹), number to words in English and Urdu (ایک لاکھ پچیس ہزار), PKR rupee amounts, cheque text and compact lakh/crore amounts, plus parsing all of it back to numbers. No dependencies, exact with big amounts, TypeScript types included.
 
-[![npm](https://img.shields.io/npm/v/@asimcreative/urdu-number-format.svg)](https://www.npmjs.com/package/@asimcreative/urdu-number-format)
 [![dependencies](https://img.shields.io/badge/dependencies-0-0a7f5a.svg)](package.json)
 [![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts)
-[![tests](https://img.shields.io/badge/tests-node%20--test-0a7f5a.svg)](test)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Run the tests with `npm test`.
 
 **Live converter:** https://asimcreative.github.io/urdu-number-format/
 
@@ -35,8 +35,10 @@ parseNumber('۱٬۲۵٬۰۰۰ روپے');               // 125000
 ## Install
 
 ```bash
-npm install @asimcreative/urdu-number-format
+npm install github:asimcreative/urdu-number-format
 ```
+
+Not on npm yet, so npm installs it straight from GitHub.
 
 ```js
 import { formatNumber, toWords } from '@asimcreative/urdu-number-format';
@@ -47,7 +49,7 @@ const { formatNumber, toWords } = require('@asimcreative/urdu-number-format');
 ### Script tag
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@asimcreative/urdu-number-format@1/dist/urdu-number-format.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/asimcreative/urdu-number-format@v1.0.1/dist/urdu-number-format.umd.js"></script>
 <script>
   urduNumberFormat.formatPKR(125000); // 'Rs 1,25,000'
 </script>

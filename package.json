@@ -1,6 +1,6 @@
 {
   "name": "@asimcreative/urdu-number-format",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Format numbers the Pakistani way: lakh and crore grouping (1,00,00,000), Urdu digits (۰۱۲۳), number to words in English and Urdu, PKR currency, compact lakh/crore amounts and parsing back to numbers. No dependencies.",
   "type": "module",
   "main": "dist/urdu-number-format.umd.js",

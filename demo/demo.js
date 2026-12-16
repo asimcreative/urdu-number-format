@@ -1,4 +1,4 @@
-// Preview page logic. Uses the same ESM build that ships on npm.
+// Preview page logic. Uses the same ESM build that ships in dist/.
 
 import {
   parseNumber,
