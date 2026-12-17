@@ -1,10 +1,12 @@
-# urdu-number-format
+# Urdu Number Format: number to words in Urdu and English, lakh and crore formatting in JavaScript
 
-Format numbers the Pakistani way in JavaScript: lakh and crore digit grouping (1,00,00,000), Urdu digits (۰۱۲۳۴۵۶۷۸۹), number to words in English and Urdu (ایک لاکھ پچیس ہزار), PKR rupee amounts, cheque text and compact lakh/crore amounts, plus parsing all of it back to numbers. No dependencies, exact with big amounts, TypeScript types included.
+Urdu Number Format is a free, open-source JavaScript library and online converter for developers in Pakistan that formats numbers the Pakistani way: lakh and crore digit grouping (1,00,00,000), Urdu digits (۰۱۲۳۴۵۶۷۸۹), number to words in English and Urdu (ایک لاکھ پچیس ہزار), PKR rupee amounts, cheque text and compact lakh/crore amounts, plus parsing all of it back to numbers. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev), has no dependencies, stays exact with big amounts and includes TypeScript types.
 
 [![CI](https://github.com/asimcreative/urdu-number-format/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/urdu-number-format/actions/workflows/ci.yml) [![dependencies](https://img.shields.io/badge/dependencies-0-0a7f5a.svg)](package.json) [![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Live converter:** https://asimcreative.github.io/urdu-number-format/
+**Live converter:** https://asimcreative.github.io/urdu-number-format/ · **Install:** `npm install github:asimcreative/urdu-number-format`
+
+[![Number to words converter: 12500000 shown as 1,25,00,000, in Urdu digits, as 1.25 crore, as Rs 1,25,00,000 and in English and Urdu words](docs/screenshot.webp)](https://asimcreative.github.io/urdu-number-format/)
 
 ```js
 import { formatNumber, formatPKR, toWords, parseNumber } from '@asimcreative/urdu-number-format';
@@ -215,17 +217,37 @@ Constants: `URDU_DIGITS`, `ARABIC_DIGITS`, `URDU_NUMBERS` (the Urdu words for 0 
 
 ## FAQ
 
-**Why not `Intl.NumberFormat('en-IN')`?** It groups digits in lakhs, but it cannot spell numbers out, has no lakh/crore compact notation, cannot parse, and its Urdu output differs between browsers and Node builds. This library returns the same text everywhere.
+### How do I convert a number to Urdu words in JavaScript?
 
-**Which Urdu digits does it use?** The Eastern Arabic digits used for Urdu, `۰۱۲۳۴۵۶۷۸۹` (U+06F0 to U+06F9), with `٬` and `٫` as separators. Arabic-Indic digits `٠١٢٣٤٥٦٧٨٩` are accepted on input and available with `digits: 'arabic'`.
+Call `toWords(125000, { lang: 'ur' })` to get `'ایک لاکھ پچیس ہزار'`, or `toWords(125000)` for `'one lakh twenty-five thousand'`. For rupees use `amountToWords`, which adds rupees, paisa and an optional "only". The [live converter](https://asimcreative.github.io/urdu-number-format/) shows every format for any number you type.
 
-**How do I show Urdu numbers inside right-to-left text?** Put them in an element with `dir="rtl"` and `lang="ur"`. The Arabic separators keep the number in one piece in right-to-left text, which a Latin comma does not always do.
+### How do I format a number in lakh and crore?
 
-**Are big amounts and money values exact?** Yes. Values are handled as digit strings, never multiplied as floats. Pass amounts above `Number.MAX_SAFE_INTEGER` as strings or BigInt, and use `parseNumber(text, { as: 'string' })` to read them back.
+`formatNumber(12500000)` returns `'1,25,00,000'`. Pass `{ grouping: 'international' }` for `'12,500,000'`, `{ digits: 'urdu' }` for Urdu digits, or use `formatCompact(12500000)` for `'1.25 crore'`.
 
-**Does `1.005` round correctly?** Yes, to `1.01`. Rounding is half away from zero on the decimal digits you passed, not on the binary float.
+### How do I write a rupee amount for a cheque?
 
-**Can I use it with React, Vue or Laravel Blade?** It is plain JavaScript with no DOM access, so it works in any framework, in Node.js and in workers.
+`amountToWords(125000, { cheque: true })` returns `'Rupees One Lakh Twenty-Five Thousand Only'`, and `amountToWords(5000, { lang: 'ur', only: true })` returns `'پانچ ہزار روپے صرف'`.
+
+### Why not `Intl.NumberFormat('en-IN')`?
+
+It groups digits in lakhs, but it cannot spell numbers out, has no lakh/crore compact notation, cannot parse, and its Urdu output differs between browsers and Node builds. This library returns the same text everywhere.
+
+### Which Urdu digits does it use?
+
+The Eastern Arabic digits used for Urdu, `۰۱۲۳۴۵۶۷۸۹` (U+06F0 to U+06F9), with `٬` and `٫` as separators. Arabic-Indic digits `٠١٢٣٤٥٦٧٨٩` are accepted on input and available with `digits: 'arabic'`.
+
+### How do I show Urdu numbers inside right-to-left text?
+
+Put them in an element with `dir="rtl"` and `lang="ur"`. The Arabic separators keep the number in one piece in right-to-left text, which a Latin comma does not always do.
+
+### Are big amounts and money values exact?
+
+Yes. Values are handled as digit strings, never multiplied as floats. Pass amounts above `Number.MAX_SAFE_INTEGER` as strings or BigInt, and use `parseNumber(text, { as: 'string' })` to read them back. `1.005` rounds to `1.01`: rounding is half away from zero on the decimal digits you passed, not on the binary float.
+
+### Can I use it with React, Vue or Laravel Blade?
+
+It is plain JavaScript with no DOM access, so it works in any framework, in Node.js and in workers. It is free to use under the MIT licence.
 
 ## Development
 
@@ -240,4 +262,4 @@ npm run build   # rebuilds dist/ from src/
 
 [MIT](LICENSE) © 2026 Muhammad Asim Saleem
 
-Built by [Asim Saleem](https://www.asimsaleem.dev).
+Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
