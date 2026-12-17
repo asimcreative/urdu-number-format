@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Urdu Number Format: lakh/crore grouping, Urdu digits, number to words, PKR</title>
-  <meta name="description" content="Format numbers the Pakistani way: lakh and crore grouping (1,00,00,000), Urdu digits (۰۱۲۳), number to words in English and Urdu, PKR rupee amounts and cheque words, and parse them back. Free online converter and JavaScript library.">
+  <title>Number to Words in Urdu and English: Lakh Crore Converter</title>
+  <meta name="description" content="Free online converter: write any number in Urdu or English words, group it in lakh and crore, show Urdu digits, PKR amounts and cheque text.">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0b1412" media="(prefers-color-scheme: dark)">
@@ -14,28 +14,98 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="urdu-number-format">
-  <meta property="og:title" content="Urdu Number Format: lakh/crore, Urdu digits, number to words, PKR">
+  <meta property="og:title" content="Number to Words in Urdu and English: Lakh Crore Converter">
   <meta property="og:description" content="Convert any amount to lakh and crore grouping, Urdu digits, English and Urdu words, rupee amounts and cheque text. Free tool and zero-dependency JavaScript library.">
   <meta property="og:url" content="https://asimcreative.github.io/urdu-number-format/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ur_PK">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Urdu Number Format: lakh/crore, Urdu digits, number to words, PKR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://raw.githubusercontent.com/asimcreative/urdu-number-format/main/docs/screenshot.webp">
+  <meta property="og:image:alt" content="Number converter showing 1,25,00,000 in lakh and crore, Urdu digits, English and Urdu words and cheque text">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/asimcreative/urdu-number-format/main/docs/screenshot.webp">
+  <meta name="twitter:title" content="Number to Words in Urdu and English: Lakh Crore Converter">
   <meta name="twitter:description" content="Convert any amount to lakh and crore grouping, Urdu digits, English and Urdu words and rupee amounts.">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Urdu Number Format",
-    "url": "https://asimcreative.github.io/urdu-number-format/",
-    "description": "Pakistani number formatting: lakh and crore grouping, Urdu digits, number to words in English and Urdu, and PKR amounts.",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "inLanguage": ["en", "ur"],
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PKR" },
-    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Urdu Number Format: number to words and lakh crore converter",
+  "url": "https://asimcreative.github.io/urdu-number-format/",
+  "description": "Free, open-source converter and JavaScript library for Pakistani number formatting: lakh and crore grouping, Urdu digits, number to words in English and Urdu, PKR amounts and cheque text, and parsing them back.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": [
+    "en",
+    "ur"
+  ],
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "image": "https://raw.githubusercontent.com/asimcreative/urdu-number-format/main/docs/screenshot.webp",
+  "codeRepository": "https://github.com/asimcreative/urdu-number-format",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": {
+    "@type": "Person",
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev",
+    "sameAs": [
+      "https://github.com/asimcreative",
+      "https://www.linkedin.com/in/asimcreative"
+    ]
   }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I write a number in Urdu words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type the number in the converter above and read the In Urdu words card: 125000 becomes ایک لاکھ پچیس ہزار. The In English words card gives the same amount in English, such as one lakh twenty-five thousand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many zeros are in a lakh and a crore?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A lakh is 1,00,000 (one hundred thousand, five zeros) and a crore is 1,00,00,000 (ten million, seven zeros). An arab is 1,00,00,00,000 (one billion) and a kharab is 100 billion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I write a rupee amount for a cheque?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the amount and copy the Cheque amount card, for example Rupees One Lakh Twenty-Five Thousand Only. The Cheque amount in Urdu card gives ایک لاکھ پچیس ہزار روپے صرف."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Urdu digits are used?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Urdu uses the Eastern Arabic digits ۰۱۲۳۴۵۶۷۸۹ (U+06F0 to U+06F9), with ٬ as the group separator and ٫ as the decimal point. Arabic-Indic digits (٠١٢٣) are also accepted when parsing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this converter free, and is anything sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free and open source (MIT). The converter runs in your browser: the page has no trackers, cookies or analytics, and only your theme choice is saved in local storage."
+      }
+    }
+  ]
+}
   </script>
 
   <script>
@@ -59,6 +129,7 @@
       </a>
       <nav class="header-nav" aria-label="Main">
         <a href="#words-to-number">Words to number</a>
+        <a href="#about">About</a>
         <a href="#code">Use in code</a>
         <a href="#faq">FAQ</a>
         <a href="https://github.com/asimcreative/urdu-number-format">GitHub</a>
@@ -72,12 +143,12 @@
 
   <main>
     <section class="hero wrap">
-      <h1>Urdu Number Format</h1>
-      <p class="lead">Write any amount the Pakistani way: lakh and crore grouping (1,00,00,000), Urdu digits, number to words in English and Urdu, rupee amounts and cheque text. Type a number below, or use the same functions in your own JavaScript.</p>
+      <h1>Number to Urdu Words and Lakh Crore Converter</h1>
+      <p class="lead">A free online converter that writes any number the Pakistani way: in Urdu and English words, with lakh and crore grouping (1,00,00,000), in Urdu digits, as a rupee amount and as cheque text. Type a number below, or use the same functions in your own JavaScript with the open-source <strong>urdu-number-format</strong> library.</p>
       <p class="hero-ur" lang="ur" dir="rtl">۱٬۲۵٬۰۰۰ روپے: ایک لاکھ پچیس ہزار روپے</p>
     </section>
 
-    <section id="convert" class="wrap tool" aria-labelledby="convert-title">
+    <section id="convert" class="wrap tool convert" aria-labelledby="convert-title">
       <div>
         <h2 id="convert-title">Number converter</h2>
         <p>Accepts plain numbers, grouped numbers, Urdu digits, rupee amounts and units: <code>125000</code>, <code>1,25,000</code>, <span lang="ur" class="ur-inline">۱۲۵۰۰۰</span>, <code>Rs 1.5 crore</code>, <code>25 lac</code>.</p>
@@ -173,11 +244,18 @@
       </div>
     </section>
 
-    <section id="code" class="wrap prose" aria-labelledby="code-title">
-      <h2 id="code-title">Use it in code</h2>
-      <p>Everything on this page comes from a small JavaScript library with no dependencies. It works in browsers and Node.js, ships ESM and UMD builds and TypeScript types, and keeps every digit exact (strings and BigInt are welcome).</p>
-      <pre><code>npm install github:asimcreative/urdu-number-format</code></pre>
-      <pre><code>import {
+    <div class="wrap info">
+      <div class="info-col">
+        <section id="about" class="prose" aria-labelledby="about-title">
+          <h2 id="about-title">About this tool</h2>
+          <p>This number to words converter is built on urdu-number-format, a free, open-source JavaScript library for Pakistani number formatting. It groups digits in lakhs and crores, writes Urdu digits, spells numbers out in English and Urdu (all 100 irregular Urdu words for 0 to 99 included), formats PKR amounts and cheque text, and reads all of these back into numbers. Rounding and grouping work on digit strings, so big amounts stay exact.</p>
+        </section>
+
+        <section id="code" class="prose" aria-labelledby="code-title">
+          <h2 id="code-title">Use it in code</h2>
+          <p>Everything on this page comes from a small JavaScript library with no dependencies. It works in browsers and Node.js, ships ESM and UMD builds and TypeScript types, and keeps every digit exact (strings and BigInt are welcome).</p>
+          <pre><code>npm install github:asimcreative/urdu-number-format</code></pre>
+          <pre><code>import {
   formatNumber, formatPKR, formatCompact, toWords, amountToWords, parseNumber,
 } from '@asimcreative/urdu-number-format';
 
@@ -188,42 +266,52 @@ formatCompact(12500000, { lang: 'ur' });   // '۱٫۲۵ کروڑ'
 toWords(125000, { lang: 'ur' });           // 'ایک لاکھ پچیس ہزار'
 amountToWords(5000, { cheque: true });     // 'Rupees Five Thousand Only'
 parseNumber('Rs 1.5 crore');               // 15000000</code></pre>
-      <p>Script tag: load <code>dist/urdu-number-format.umd.js</code> and use the global <code>urduNumberFormat</code>. See the <a href="https://github.com/asimcreative/urdu-number-format#readme">README</a> for every option.</p>
-
-      <h2>Pakistani number names</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Name</th><th scope="col">Urdu</th><th scope="col">Value</th><th scope="col">International</th></tr></thead>
-          <tbody>
-            <tr><td>hazar (thousand)</td><td lang="ur" dir="rtl">ہزار</td><td>1,000</td><td>1 thousand</td></tr>
-            <tr><td>lakh</td><td lang="ur" dir="rtl">لاکھ</td><td>1,00,000</td><td>100 thousand</td></tr>
-            <tr><td>crore</td><td lang="ur" dir="rtl">کروڑ</td><td>1,00,00,000</td><td>10 million</td></tr>
-            <tr><td>arab</td><td lang="ur" dir="rtl">ارب</td><td>1,00,00,00,000</td><td>1 billion</td></tr>
-            <tr><td>kharab</td><td lang="ur" dir="rtl">کھرب</td><td>1,00,00,00,00,000</td><td>100 billion</td></tr>
-          </tbody>
-        </table>
+          <p>Script tag: load <code>dist/urdu-number-format.umd.js</code> and use the global <code>urduNumberFormat</code>. See the <a href="https://github.com/asimcreative/urdu-number-format#readme">README</a> for every option.</p>
+        </section>
       </div>
-    </section>
 
-    <section id="faq" class="wrap prose" aria-labelledby="faq-title">
-      <h2 id="faq-title">Questions</h2>
-      <details>
-        <summary>Why not just use Intl.NumberFormat?</summary>
-        <p><code>Intl.NumberFormat('en-IN')</code> gives lakh grouping, but it cannot spell numbers out in English or Urdu, has no lakh or crore compact notation, cannot parse anything back, and its Urdu output depends on the browser. This library gives the same result everywhere.</p>
-      </details>
-      <details>
-        <summary>Which Urdu digits are used?</summary>
-        <p>Urdu uses the Eastern Arabic digits <span lang="ur" class="ur-inline">۰۱۲۳۴۵۶۷۸۹</span> (U+06F0 to U+06F9), with <span lang="ur" class="ur-inline">٬</span> as the group separator and <span lang="ur" class="ur-inline">٫</span> as the decimal point. Arabic-Indic digits (٠١٢٣) are also accepted when parsing.</p>
-      </details>
-      <details>
-        <summary>Are big amounts exact?</summary>
-        <p>Yes. Rounding and grouping work on digit strings, so <code>1.005</code> rounds to <code>1.01</code> and a 25 digit amount passed as a string or BigInt keeps every digit.</p>
-      </details>
-      <details>
-        <summary>Is anything sent to a server?</summary>
-        <p>No. The converter runs in your browser. The page has no trackers, cookies or analytics; only your theme choice is saved in local storage.</p>
-      </details>
-    </section>
+      <div class="info-col">
+        <section id="number-names" class="prose" aria-labelledby="names-title">
+          <h2 id="names-title">Pakistani number names</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Name</th><th scope="col">Urdu</th><th scope="col">Value</th><th scope="col">International</th></tr></thead>
+              <tbody>
+                <tr><td>hazar (thousand)</td><td lang="ur" dir="rtl">ہزار</td><td>1,000</td><td>1 thousand</td></tr>
+                <tr><td>lakh</td><td lang="ur" dir="rtl">لاکھ</td><td>1,00,000</td><td>100 thousand</td></tr>
+                <tr><td>crore</td><td lang="ur" dir="rtl">کروڑ</td><td>1,00,00,000</td><td>10 million</td></tr>
+                <tr><td>arab</td><td lang="ur" dir="rtl">ارب</td><td>1,00,00,00,000</td><td>1 billion</td></tr>
+                <tr><td>kharab</td><td lang="ur" dir="rtl">کھرب</td><td>1,00,00,00,00,000</td><td>100 billion</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="faq" class="prose" aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <details>
+            <summary>How do I write a number in Urdu words?</summary>
+            <p>Type the number in the converter above and read the <em>In Urdu words</em> card: 125000 becomes <span lang="ur" class="ur-inline">ایک لاکھ پچیس ہزار</span>. The <em>In English words</em> card gives the same amount in English, such as one lakh twenty-five thousand.</p>
+          </details>
+          <details>
+            <summary>How many zeros are in a lakh and a crore?</summary>
+            <p>A lakh is 1,00,000 (one hundred thousand, five zeros) and a crore is 1,00,00,000 (ten million, seven zeros). An arab is 1,00,00,00,000 (one billion) and a kharab is 100 billion.</p>
+          </details>
+          <details>
+            <summary>How do I write a rupee amount for a cheque?</summary>
+            <p>Enter the amount and copy the <em>Cheque amount</em> card, for example Rupees One Lakh Twenty-Five Thousand Only. The <em>Cheque amount in Urdu</em> card gives <span lang="ur" class="ur-inline">ایک لاکھ پچیس ہزار روپے صرف</span>.</p>
+          </details>
+          <details>
+            <summary>Which Urdu digits are used?</summary>
+            <p>Urdu uses the Eastern Arabic digits <span lang="ur" class="ur-inline">۰۱۲۳۴۵۶۷۸۹</span> (U+06F0 to U+06F9), with <span lang="ur" class="ur-inline">٬</span> as the group separator and <span lang="ur" class="ur-inline">٫</span> as the decimal point. Arabic-Indic digits (٠١٢٣) are also accepted when parsing.</p>
+          </details>
+          <details>
+            <summary>Is this converter free, and is anything sent to a server?</summary>
+            <p>It is free and open source (MIT). The converter runs in your browser: the page has no trackers, cookies or analytics, and only your theme choice is saved in local storage.</p>
+          </details>
+        </section>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
