@@ -2,10 +2,7 @@
 
 Format numbers the Pakistani way in JavaScript: lakh and crore digit grouping (1,00,00,000), Urdu digits (۰۱۲۳۴۵۶۷۸۹), number to words in English and Urdu (ایک لاکھ پچیس ہزار), PKR rupee amounts, cheque text and compact lakh/crore amounts, plus parsing all of it back to numbers. No dependencies, exact with big amounts, TypeScript types included.
 
-[![CI](https://github.com/asimcreative/urdu-number-format/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/urdu-number-format/actions/workflows/ci.yml)
-[![dependencies](https://img.shields.io/badge/dependencies-0-0a7f5a.svg)](package.json)
-[![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts)
-[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/asimcreative/urdu-number-format/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/urdu-number-format/actions/workflows/ci.yml) [![dependencies](https://img.shields.io/badge/dependencies-0-0a7f5a.svg)](package.json) [![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Live converter:** https://asimcreative.github.io/urdu-number-format/
 
@@ -218,23 +215,17 @@ Constants: `URDU_DIGITS`, `ARABIC_DIGITS`, `URDU_NUMBERS` (the Urdu words for 0 
 
 ## FAQ
 
-**Why not `Intl.NumberFormat('en-IN')`?**
-It groups digits in lakhs, but it cannot spell numbers out, has no lakh/crore compact notation, cannot parse, and its Urdu output differs between browsers and Node builds. This library returns the same text everywhere.
+**Why not `Intl.NumberFormat('en-IN')`?** It groups digits in lakhs, but it cannot spell numbers out, has no lakh/crore compact notation, cannot parse, and its Urdu output differs between browsers and Node builds. This library returns the same text everywhere.
 
-**Which Urdu digits does it use?**
-The Eastern Arabic digits used for Urdu, `۰۱۲۳۴۵۶۷۸۹` (U+06F0 to U+06F9), with `٬` and `٫` as separators. Arabic-Indic digits `٠١٢٣٤٥٦٧٨٩` are accepted on input and available with `digits: 'arabic'`.
+**Which Urdu digits does it use?** The Eastern Arabic digits used for Urdu, `۰۱۲۳۴۵۶۷۸۹` (U+06F0 to U+06F9), with `٬` and `٫` as separators. Arabic-Indic digits `٠١٢٣٤٥٦٧٨٩` are accepted on input and available with `digits: 'arabic'`.
 
-**How do I show Urdu numbers inside right-to-left text?**
-Put them in an element with `dir="rtl"` and `lang="ur"`. The Arabic separators keep the number in one piece in right-to-left text, which a Latin comma does not always do.
+**How do I show Urdu numbers inside right-to-left text?** Put them in an element with `dir="rtl"` and `lang="ur"`. The Arabic separators keep the number in one piece in right-to-left text, which a Latin comma does not always do.
 
-**Are big amounts and money values exact?**
-Yes. Values are handled as digit strings, never multiplied as floats. Pass amounts above `Number.MAX_SAFE_INTEGER` as strings or BigInt, and use `parseNumber(text, { as: 'string' })` to read them back.
+**Are big amounts and money values exact?** Yes. Values are handled as digit strings, never multiplied as floats. Pass amounts above `Number.MAX_SAFE_INTEGER` as strings or BigInt, and use `parseNumber(text, { as: 'string' })` to read them back.
 
-**Does `1.005` round correctly?**
-Yes, to `1.01`. Rounding is half away from zero on the decimal digits you passed, not on the binary float.
+**Does `1.005` round correctly?** Yes, to `1.01`. Rounding is half away from zero on the decimal digits you passed, not on the binary float.
 
-**Can I use it with React, Vue or Laravel Blade?**
-It is plain JavaScript with no DOM access, so it works in any framework, in Node.js and in workers.
+**Can I use it with React, Vue or Laravel Blade?** It is plain JavaScript with no DOM access, so it works in any framework, in Node.js and in workers.
 
 ## Development
 
