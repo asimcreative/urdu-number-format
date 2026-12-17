@@ -2,11 +2,10 @@
 
 Format numbers the Pakistani way in JavaScript: lakh and crore digit grouping (1,00,00,000), Urdu digits (۰۱۲۳۴۵۶۷۸۹), number to words in English and Urdu (ایک لاکھ پچیس ہزار), PKR rupee amounts, cheque text and compact lakh/crore amounts, plus parsing all of it back to numbers. No dependencies, exact with big amounts, TypeScript types included.
 
+[![CI](https://github.com/asimcreative/urdu-number-format/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/urdu-number-format/actions/workflows/ci.yml)
 [![dependencies](https://img.shields.io/badge/dependencies-0-0a7f5a.svg)](package.json)
 [![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-
-Run the tests with `npm test`.
 
 **Live converter:** https://asimcreative.github.io/urdu-number-format/
 
