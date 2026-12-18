@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `formatCompact()` (and `formatPKR()` with `compact: true`) now moves an amount just below the smallest unit up to that unit when rounding reaches it, the same way 99.999 lakh already became 1 crore. `formatCompact(999.996)` gave `'1,000'` and now gives `'1 thousand'`; with `thousands: false`, `99999.996` gives `'1 lakh'` instead of `'1,00,000'`. `dist/` rebuilt.
+
 ## 1.0.1 - 2026-12-16
 
 ### Changed
