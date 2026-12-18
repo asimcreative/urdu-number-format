@@ -347,7 +347,12 @@ function compactParts(value, options = {}) {
   const length = integerLength(dec);
 
   let index = units.findIndex((u) => length > u.power);
-  if (index === -1) return { dec: roundDecimal(dec, max), unit: null };
+  if (index === -1) {
+    // 999.996 rounds to 1,000, which reads better as 1 thousand.
+    const rounded = roundDecimal(dec, max);
+    if (integerLength(rounded) <= units[units.length - 1].power) return { dec: rounded, unit: null };
+    index = units.length - 1;
+  }
 
   for (;;) {
     const unit = units[index];

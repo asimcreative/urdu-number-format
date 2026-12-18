@@ -42,6 +42,17 @@ test('rounding moves up to the next unit', () => {
   assert.equal(formatCompact(9999999, { decimals: 5 }), '99.99999 lakh');
 });
 
+test('an amount just below the smallest unit that rounds up to it uses the unit', () => {
+  assert.equal(formatCompact(999.996), '1 thousand');
+  assert.equal(formatCompact(-999.999), '-1 thousand');
+  assert.equal(formatCompact(999.996, { lang: 'ur' }), '۱ ہزار');
+  assert.equal(formatCompact(99999.996, { thousands: false }), '1 lakh');
+  assert.equal(formatCompact(999.996, { system: 'international' }), '1 thousand');
+  // Kept when the fraction digits allow it, or when it does not round up.
+  assert.equal(formatCompact(999.996, { maximumFractionDigits: 3 }), '999.996');
+  assert.equal(formatCompact(999.994), '999.99');
+});
+
 test('fraction digit options', () => {
   assert.equal(formatCompact(123456), '1.23 lakh');
   assert.equal(formatCompact(123456, { maximumFractionDigits: 1 }), '1.2 lakh');
