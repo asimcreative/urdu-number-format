@@ -167,3 +167,25 @@ test('BigInt word round trip', () => {
   assert.equal(parseWords(toWords(big), { as: 'bigint' }), big);
   assert.equal(parseWords(toWords(big, { lang: 'ur' }), { as: 'bigint' }), big);
 });
+
+test('words that every JavaScript object knows are not numbers', () => {
+  for (const word of ['constructor', 'valueof', '__proto__']) {
+    assert.ok(Number.isNaN(parseWords(word)), word);
+    assert.ok(Number.isNaN(parseWords(`five ${word}`)), word);
+    assert.ok(Number.isNaN(parseNumber(`5 ${word}`)), word);
+  }
+  assert.equal(parseWords('constructor', { as: 'bigint' }), null);
+});
+
+test('parseNumber reads back every unit formatCompact writes', () => {
+  for (const system of ['pk', 'international']) {
+    for (const lang of ['en', 'ur']) {
+      for (const style of ['long', 'short']) {
+        for (const value of [2e3, 2e5, 2e6, 2e7, 2e9, 2e11, 2e12]) {
+          const text = formatCompact(value, { system, lang, style });
+          assert.equal(parseNumber(text), value, text);
+        }
+      }
+    }
+  }
+});

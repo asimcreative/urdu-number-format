@@ -666,8 +666,12 @@ const UNIT_POWERS = {
   kharab: 11, kharabs: 11, 'کھرب': 11,
   m: 6, mn: 6, million: 6, millions: 6, 'ملین': 6,
   b: 9, bn: 9, billion: 9, billions: 9,
-  t: 12, tn: 12, trillion: 12, trillions: 12,
+  t: 12, tn: 12, trillion: 12, trillions: 12, 'ٹریلین': 12,
 };
+
+// Looks up own keys only: with `in`, words such as "constructor" are found on
+// every object.
+const has = (table, word) => Object.prototype.hasOwnProperty.call(table, word);
 
 const CURRENCY = /(?<![a-z])(?:pkr|rs\.?|rupees?)(?![a-z])|₨|روپے|روپیہ|روپئے/gu;
 
@@ -728,7 +732,7 @@ function parseNumber(input, options = {}) {
   const unitMatch = /^(.*?)\s*([a-z]+|[؀-ۿ]+)$/u.exec(text);
   if (unitMatch && unitMatch[1] && /\d$/.test(unitMatch[1])) {
     const unit = unitMatch[2];
-    if (!(unit in UNIT_POWERS)) return invalid(as);
+    if (!has(UNIT_POWERS, unit)) return invalid(as);
     power = UNIT_POWERS[unit];
     text = unitMatch[1];
   }
@@ -771,7 +775,7 @@ const RUPEES = new Set(['rupee', 'rupees', 'روپے', 'روپیہ', 'روپئے
 const PAISA = new Set(['paisa', 'paise', 'پیسے', 'پیسہ']);
 
 function unitValue(word) {
-  if (word in EN_VALUES) return EN_VALUES[word];
+  if (has(EN_VALUES, word)) return EN_VALUES[word];
   const ur = URDU_NUMBERS.indexOf(word);
   return ur === -1 ? undefined : ur;
 }
@@ -808,7 +812,7 @@ function combine(tokens) {
 function tokenise(words) {
   const tokens = [];
   for (const word of words) {
-    if (word in SCALE_VALUES) tokens.push({ scale: SCALE_VALUES[word] });
+    if (has(SCALE_VALUES, word)) tokens.push({ scale: SCALE_VALUES[word] });
     else {
       const value = unitValue(word);
       if (value === undefined) return undefined;
