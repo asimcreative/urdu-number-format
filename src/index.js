@@ -16,7 +16,7 @@ import { formatPKR } from './currency.js';
 import { toWords, amountToWords, URDU_NUMBERS } from './words.js';
 import { parseNumber, parseWords } from './parse.js';
 
-export const VERSION = '1.0.1';
+export const VERSION = '1.0.2';
 
 export {
   URDU_DIGITS,
