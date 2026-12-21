@@ -404,7 +404,7 @@ const DISPLAYS = ['symbol', 'code', 'name'];
 
 function currencyLabel(lang, display, amountIsOne) {
   if (display === 'code') return { text: 'PKR', position: 'before' };
-  if (lang === 'ur') return { text: 'روپے', position: 'after' };
+  if (lang === 'ur') return { text: amountIsOne ? 'روپیہ' : 'روپے', position: 'after' };
   if (display === 'name') return { text: amountIsOne ? 'rupee' : 'rupees', position: 'after' };
   return { text: 'Rs', position: 'before' };
 }
@@ -438,9 +438,11 @@ function formatPKR(value, options = {}) {
 
   let negative;
   let body;
-  let isOne = false;
+  let isOne;
 
   if (options.compact) {
+    const { dec, unit } = compactParts(value, options);
+    isOne = !unit && dec.int === '1' && dec.frac === '';
     const text = formatCompact(value, { ...options, lang, digits, minusSign: '-' });
     negative = text.startsWith('-');
     body = negative ? text.slice(1) : text;
