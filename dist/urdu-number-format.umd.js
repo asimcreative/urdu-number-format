@@ -1,4 +1,4 @@
-/*! urdu-number-format v1.0.1 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/urdu-number-format */
+/*! urdu-number-format v1.0.2 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/urdu-number-format */
 (function (root, factory) {
   if (typeof exports === 'object' && typeof module !== 'undefined') module.exports = factory();
   else if (typeof define === 'function' && define.amd) define(factory);
@@ -926,7 +926,7 @@ function parseWords(input, options = {}) {
 // in English and Urdu, PKR amounts and parsing. No dependencies.
 
 
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 
 
 const urduNumberFormat = {
