@@ -33,6 +33,18 @@ test('display styles', () => {
   assert.equal(formatPKR(1.5, { display: 'name' }), '1.50 rupees');
 });
 
+test('exactly one rupee is singular in both languages and in compact amounts', () => {
+  assert.equal(formatPKR(1, { lang: 'ur' }), '۱ روپیہ');
+  assert.equal(formatPKR(1, { lang: 'ur', compact: true }), '۱ روپیہ');
+  assert.equal(formatPKR(1, { display: 'name', compact: true }), '1 rupee');
+  assert.equal(formatPKR(1.001, { display: 'name', compact: true }), '1 rupee');
+  assert.equal(formatPKR(-1, { lang: 'ur' }), '-۱ روپیہ');
+  // Everything else stays plural, also one lakh.
+  assert.equal(formatPKR(1.5, { lang: 'ur' }), '۱٫۵۰ روپے');
+  assert.equal(formatPKR(100000, { display: 'name', compact: true }), '1 lakh rupees');
+  assert.equal(formatPKR(100000, { lang: 'ur', compact: true }), '۱ لاکھ روپے');
+});
+
 test('custom symbol, position and spacing', () => {
   assert.equal(formatPKR(5000, { symbol: 'Rs.' }), 'Rs. 5,000');
   assert.equal(formatPKR(5000, { symbol: '₨', spacing: false }), '₨5,000');
