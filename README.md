@@ -231,7 +231,7 @@ Call `toWords(125000, { lang: 'ur' })` to get `'ایک لاکھ پچیس ہزا�
 
 ### Why not `Intl.NumberFormat('en-IN')`?
 
-It groups digits in lakhs, but it cannot spell numbers out, has no lakh/crore compact notation, cannot parse, and its Urdu output differs between browsers and Node builds. This library returns the same text everywhere.
+It groups digits in lakhs and has a compact form (`1.3Cr`, `1.3 crore`, `1.3 کروڑ`), rounded to two digits by default and with no arab. It cannot spell numbers out or parse them back, and its Urdu output differs between locales and builds (`ur-PK` gives Latin digits, `ur-IN` Urdu digits). This library returns the same text everywhere.
 
 ### Which Urdu digits does it use?
 
