@@ -45,7 +45,7 @@ const { formatNumber, toWords } = require('@asimcreative/urdu-number-format');
 ### Script tag
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/asimcreative/urdu-number-format@v1.0.2/dist/urdu-number-format.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/asimcreative/urdu-number-format@v1.0.3/dist/urdu-number-format.umd.js"></script>
 <script>
   urduNumberFormat.formatPKR(125000); // 'Rs 1,25,000'
 </script>
