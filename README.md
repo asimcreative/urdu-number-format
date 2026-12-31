@@ -2,9 +2,9 @@
 
 Urdu Number Format is a free, open-source JavaScript library and online converter for developers in Pakistan that formats numbers the Pakistani way: lakh and crore digit grouping (1,00,00,000), Urdu digits (۰۱۲۳۴۵۶۷۸۹), number to words in English and Urdu (ایک لاکھ پچیس ہزار), PKR rupee amounts, cheque text and compact lakh/crore amounts, plus parsing all of it back to numbers. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev), has no dependencies, stays exact with big amounts and includes TypeScript types.
 
-[![CI](https://github.com/asimcreative/urdu-number-format/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/urdu-number-format/actions/workflows/ci.yml) [![dependencies](https://img.shields.io/badge/dependencies-0-0a7f5a.svg)](package.json) [![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/asimcreative/urdu-number-format/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/urdu-number-format/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@asimcreative/urdu-number-format.svg)](https://www.npmjs.com/package/@asimcreative/urdu-number-format) [![dependencies](https://img.shields.io/badge/dependencies-0-0a7f5a.svg)](package.json) [![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Live converter:** https://asimcreative.github.io/urdu-number-format/ · **Install:** `npm install github:asimcreative/urdu-number-format`
+**Live converter:** https://asimcreative.github.io/urdu-number-format/ · **Install:** `npm install @asimcreative/urdu-number-format`
 
 [![Number to words converter: 12500000 shown as 1,25,00,000, in Urdu digits, as 1.25 crore, as Rs 1,25,00,000 and in English and Urdu words](docs/screenshot.webp)](https://asimcreative.github.io/urdu-number-format/)
 
@@ -33,10 +33,8 @@ parseNumber('۱٬۲۵٬۰۰۰ روپے');               // 125000
 ## Install
 
 ```bash
-npm install github:asimcreative/urdu-number-format
+npm install @asimcreative/urdu-number-format
 ```
-
-Not on npm yet, so npm installs it straight from GitHub.
 
 ```js
 import { formatNumber, toWords } from '@asimcreative/urdu-number-format';
