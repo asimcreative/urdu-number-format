@@ -10,6 +10,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## 1.0.2 - 2026-12-21
 
+Published to npm as `@asimcreative/urdu-number-format`.
+
 ### Fixed
 
 - `parseWords()` threw a `TypeError` and `parseNumber('5 constructor')` returned `0.5` for words that exist on every JavaScript object. Both now return `NaN` (or `null`), as documented for text that is not a number.
