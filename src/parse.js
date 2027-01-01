@@ -26,6 +26,10 @@ const has = (table, word) => Object.prototype.hasOwnProperty.call(table, word);
 
 const CURRENCY = /(?<![a-z])(?:pkr|rs\.?|rupees?)(?![a-z])|₨|روپے|روپیہ|روپئے/gu;
 
+// Invisible direction marks, embeddings and isolates. Text copied from
+// right-to-left pages (and Intl output for some locales) carries them.
+const BIDI_CONTROLS = /[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
+
 /** Converts the parsed decimal to the requested type. */
 function output(dec, as) {
   switch (as || 'number') {
@@ -64,7 +68,7 @@ export function parseNumber(input, options = {}) {
   if (typeof input === 'bigint') return output(toDecimal(input), as);
   if (typeof input !== 'string') return invalid(as);
 
-  let text = toLatinDigits(input).normalize('NFC').trim().toLowerCase();
+  let text = toLatinDigits(input).replace(BIDI_CONTROLS, '').normalize('NFC').trim().toLowerCase();
   let negative = false;
 
   if (/^\(.*\)$/.test(text)) {
@@ -194,7 +198,7 @@ function wordsToInteger(words) {
 export function parseWords(input, options = {}) {
   const as = options.as;
   if (typeof input !== 'string') return invalid(as);
-  const words = input.normalize('NFC').toLowerCase().replace(/[-,.]/g, ' ').split(/\s+/).filter(Boolean);
+  const words = input.replace(BIDI_CONTROLS, '').normalize('NFC').toLowerCase().replace(/[-,.]/g, ' ').split(/\s+/).filter(Boolean);
 
   let negative = false;
   const whole = [];

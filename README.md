@@ -175,7 +175,7 @@ parseNumber('1,23,45,67,89,01,23,45,67,890', { as: 'bigint' }); // 1234567890123
 parseNumber('0.1 lakh', { as: 'string' });                      // '10000'
 ```
 
-Commas, `٬` and spaces between digits are treated as group separators, so `1,5` reads as 15. With `as: 'string'` or `'bigint'` the result is exact and failures return `null`.
+Commas, `٬` and spaces between digits are treated as group separators, so `1,5` reads as 15. Invisible right-to-left and left-to-right marks, which often come along with copied Urdu text, are ignored. With `as: 'string'` or `'bigint'` the result is exact and failures return `null`.
 
 ### parseWords(text, options)
 

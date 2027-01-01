@@ -6,6 +6,15 @@ import { formatPKR } from '../src/currency.js';
 import { formatCompact } from '../src/compact.js';
 import { toWords, amountToWords } from '../src/words.js';
 
+test('invisible direction marks from right-to-left text are ignored', () => {
+  assert.equal(parseNumber('\u200F۵۰۰ روپے'), 500);
+  assert.equal(parseNumber('\u061C-٥'), -5);
+  assert.equal(parseNumber('\u200E-\u200E1,25,000\u200F'), -125000);
+  assert.equal(parseNumber('\u2067۱٫۲۵ لاکھ\u2069', { as: 'string' }), '125000');
+  assert.equal(parseWords('\u200Fایک لاکھ\u200F پچیس ہزار\u200F'), 125000);
+  assert.equal(parseWords('\u202Bمنفی سات\u202C'), -7);
+});
+
 test('parseNumber reads grouped numbers', () => {
   assert.equal(parseNumber('1,25,000'), 125000);
   assert.equal(parseNumber('1,250,000'), 1250000);

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `parseNumber()` and `parseWords()` ignore invisible direction marks (U+061C, U+200E, U+200F and the embedding and isolate characters). Text copied from right-to-left pages often carries them, and `parseNumber('\u200F۵۰۰ روپے')` returned `NaN`. `dist/` rebuilt.
+
 ## 1.0.4 - 2026-12-31
 
 Published from GitHub Actions with npm provenance, so npm shows where and how this version was built.
